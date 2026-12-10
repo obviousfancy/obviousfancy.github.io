@@ -32,7 +32,7 @@ const GROUPS: SidebarGroup[] = [
         group: '/WORK',
         items: [
             { id: 'proyectos', label: 'proyectos/', icon: '▾', route: '/proyectos' },
-            { id: 'prototipos', label: 'prototipos/', icon: '▾', route: '/prototipos', badge: 7 },
+            { id: 'prototipos', label: 'prototipos/', icon: '▾', route: '/prototipos' },
             { id: 'stack', label: 'stack.yaml', icon: '≡', route: '/stack' },
             { id: 'uses', label: 'uses.md', icon: '◇', route: '/uses' },
         ]
@@ -40,7 +40,7 @@ const GROUPS: SidebarGroup[] = [
     {
         group: '/NOTES',
         items: [
-            { id: 'wiki', label: 'wiki/', icon: '▾', route: '/wiki', badge: 32 },
+            { id: 'wiki', label: 'wiki/', icon: '▾', route: '/wiki' },
             { id: 'blog', label: 'blog/', icon: '▾', route: '/blog' },
             { id: 'lectura', label: 'lectura.md', icon: '◆', route: '/lectura' },
         ]

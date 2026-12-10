@@ -41,4 +41,15 @@ const blog =  defineCollection({
     })
 })
 
-export const collections = { proyectos, blog }
+const wiki = defineCollection({
+
+    loader: glob({ pattern: "**/*.md", base: "./src/content/wiki" }),
+    schema: z.object({
+        titulo: z.string(),
+        descripcion: z.string(),
+        tecnologias: z.array(z.string()),
+        orden: z.number()
+    })
+})
+
+export const collections = { proyectos, blog, wiki }

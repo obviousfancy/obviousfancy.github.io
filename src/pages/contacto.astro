@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro'
+
+const contactos = [
+  { medio: 'correo', texto: 'jonathanmejoradolopez@gmail.com', url: 'mailto:jonathanmejoradolopez@gmail.com' },
+  { medio: 'github', texto: 'github.com/obviousfancy', url: 'https://github.com/obviousfancy' },
+  { medio: 'linkedin', texto: 'linkedin.com/in/jonathan-mejorado-lopez', url: 'https://linkedin.com/in/jonathan-mejorado-lopez' },
+]
+---
+
+<Layout title="contacto.sh · obviousfancy">
+  <div class="page">
+
+    <div class="page-head">
+      <div>
+        <h1 class="page-title"><span class="pre">//</span> contacto.sh</h1>
+        <div class="page-sub">Escríbeme para colaborar o por una vacante.</div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px; max-width: 560px;">
+      {contactos.map(c => (
+        <a href={c.url} class="card card-glass" style="padding: 18px; text-decoration: none; display: block;">
+          <div style="color: var(--fg-3); font-size: 11px; font-family: var(--font-mono);">{c.medio}</div>
+          <div style="color: var(--fg-0); font-family: var(--font-mono); margin-top: 4px; overflow-wrap: anywhere;">{c.texto}</div>
+        </a>
+      ))}
+      <div style="color: var(--fg-3); font-size: 12px; margin-top: 8px;">Ciudad de México, México</div>
+    </div>
+
+  </div>
+</Layout>

@@ -1,3 +1,10 @@
+---
+titulo: "Guía Astro + Tailwind — Referencia personal"
+descripcion: "Todo lo aprendido al construir este portafolio, reunido como referencia rápida."
+tecnologias: [Astro, Tailwind]
+orden: 0
+---
+
 # 📚 Guía Astro + Tailwind — Referencia Personal
 
 > Documentación de todo lo aprendido durante el desarrollo del portfolio personal.

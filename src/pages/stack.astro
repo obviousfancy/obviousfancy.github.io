@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro'
+
+const stack = {
+  firmware: ['C', 'C++', 'Bare-metal', 'CMSIS', 'HAL', 'VHDL'],
+  microcontroladores: ['STM32 H7', 'STM32 F4', 'STM32 F1', 'ESP32', 'RP2040', 'RP2350', 'PY32', 'GD32', 'AVR'],
+  audio: ['I2S', 'PDM', 'DMA', 'CMSIS-DSP', 'Filtros IIR/FIR', 'FFT', 'Síntesis'],
+  interfaces: ['I2C', 'SPI', 'UART', 'CAN', 'RS485', 'SWD'],
+  web: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Astro', 'Tailwind CSS', 'Vite'],
+  herramientas: ['Linux', 'Git', 'GitHub Actions', 'Python', 'Bash', 'KiCad', 'Fusion 360'],
+}
+---
+
+<Layout title="stack.yaml · obviousfancy">
+  <div class="page">
+
+    <div class="page-head">
+      <div>
+        <h1 class="page-title"><span class="pre">//</span> stack.yaml</h1>
+        <div class="page-sub">Tecnologías con las que trabajo.</div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px;">
+      {Object.entries(stack).map(([area, items]) => (
+        <div class="card card-glass" style="padding: 18px;">
+          <div style="color: var(--accent); font-family: var(--font-mono); margin-bottom: 12px;">{area}:</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+            {items.map(item => <span class="tag">{item}</span>)}
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</Layout>

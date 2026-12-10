@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro'
+import ProjectCard from '../components/react/ProjectCard.tsx'
+import { getCollection } from 'astro:content'
+
+const prototipos = (await getCollection('proyectos', ({ data }) => !data.oculto && data.categoria === 'Hardware'))
+  .sort((a, b) => a.data.orden - b.data.orden)
+---
+
+<Layout title="prototipos/ · obviousfancy">
+  <div class="page">
+
+    <div class="page-head">
+      <div>
+        <h1 class="page-title"><span class="pre">//</span> prototipos/</h1>
+        <div class="page-sub">Tarjetas y diseños de hardware, algunos todavía en desarrollo.</div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px;">
+      {prototipos.map(p => (
+        <ProjectCard
+          title={p.data.titulo}
+          summary={p.data.descripcion}
+          stack={p.data.tecnologias}
+          status={p.data.estado === 'En desarrollo' ? 'wip' : undefined}
+          role={p.data.rol}
+          github={p.data.github}
+          demo={p.data.demo}
+          url={`/proyectos/${p.id}`}
+        />
+      ))}
+    </div>
+
+  </div>
+</Layout>

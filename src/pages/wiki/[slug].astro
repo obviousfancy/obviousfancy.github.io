@@ -1,0 +1,23 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import { getCollection, render } from 'astro:content'
+
+export async function getStaticPaths() {
+    const notas = await getCollection('wiki')
+    return notas.map(nota => ({ params: { slug: nota.id }, props: { nota } }))
+}
+
+const { nota } = Astro.props
+const { Content } = await render(nota)
+---
+
+<Layout title={`${nota.data.titulo} · wiki · obviousfancy`}>
+  <div class="page">
+    <a href="/wiki" style="color: var(--fg-3); font-size: 12px; text-decoration: none; display: inline-block; margin-bottom: 24px;">
+      ← wiki/
+    </a>
+    <div class="prose">
+      <Content />
+    </div>
+  </div>
+</Layout>

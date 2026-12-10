@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { getCollection } from 'astro:content'
+
+const notas = (await getCollection('wiki')).sort((a, b) => a.data.orden - b.data.orden)
+---
+
+<Layout title="wiki/ · obviousfancy">
+  <div class="page">
+
+    <div class="page-head">
+      <div>
+        <h1 class="page-title"><span class="pre">//</span> wiki/</h1>
+        <div class="page-sub">Notas técnicas que escribo mientras aprendo.</div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      {notas.map(n => (
+        <a href={`/wiki/${n.id}`} class="card card-glass" style="padding: 18px; text-decoration: none; display: block;">
+          <div style="color: var(--fg-0); font-family: var(--font-mono); font-weight: 600; margin-bottom: 6px;">{n.data.titulo}</div>
+          <div style="color: var(--fg-1); font-family: var(--font-sans); font-size: 12.5px; line-height: 1.6; margin-bottom: 10px;">{n.data.descripcion}</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+            {n.data.tecnologias.map(t => <span class="tag">{t}</span>)}
+          </div>
+        </a>
+      ))}
+    </div>
+
+  </div>
+</Layout>

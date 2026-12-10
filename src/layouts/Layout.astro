@@ -9,6 +9,8 @@ const currentPath = Astro.url.pathname
 const counts = {
   proyectos: (await getCollection('proyectos', ({ data }) => !data.oculto)).length,
   blog: (await getCollection('blog', ({ data }) => !data.oculto)).length,
+  wiki: (await getCollection('wiki')).length,
+  prototipos: (await getCollection('proyectos', ({ data }) => !data.oculto && data.categoria === 'Hardware')).length,
 }
 ---
 
