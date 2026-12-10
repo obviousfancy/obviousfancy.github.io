@@ -1,4 +1,5 @@
 ---
+oculto: true
 titulo: HexConverter
 descripcion: Aplicación Android para convertir y visualizar datos hexadecimales en flujos de trabajo con MCUs.
 tecnologias: [Kotlin, Android Studio]

@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro'
 import { getCollection, render } from 'astro:content'
 
 export async function getStaticPaths(){
-    const blog = await getCollection('blog')
+    const blog = await getCollection('blog', ({ data }) => !data.oculto)
     return blog.map(post => ({
         params: { slug: post.id },
         props: { post }

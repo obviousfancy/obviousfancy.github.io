@@ -2,9 +2,14 @@
 import '../styles/global.css'
 import Titlebar from '../components/react/Titlebar.tsx'
 import Sidebar from '../components/react/Sidebar.tsx'
+import { getCollection } from 'astro:content'
 
 const { title = "obviousfancy · MejoLab" } = Astro.props
 const currentPath = Astro.url.pathname
+const counts = {
+  proyectos: (await getCollection('proyectos', ({ data }) => !data.oculto)).length,
+  blog: (await getCollection('blog', ({ data }) => !data.oculto)).length,
+}
 ---
 
 <html lang="es">
@@ -30,7 +35,7 @@ const currentPath = Astro.url.pathname
   <body data-theme="dark" data-palette="cyan" data-card="glass">
 
     <!-- Sidebar FUERA del grid — es position: fixed overlay -->
-    <Sidebar client:load currentPath={currentPath} />
+    <Sidebar client:load currentPath={currentPath} counts={counts} />
 
     <div id="app">
       <!-- Titlebar ocupa grid-row 1 y las tabs grid-row 2 -->

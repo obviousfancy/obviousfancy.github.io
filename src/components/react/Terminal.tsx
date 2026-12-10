@@ -16,7 +16,7 @@ const COMMANDS: Record<string, () => React.ReactNode> = {
             <Row k="stack" v="STM32 · ESP32 · KiCad · Kotlin · C/C++" />
             <Row k="location" v="México" />
             <Row k="estado" v={<span style={{ color: 'var(--accent-2)' }}>● disponible para colaboraciones — Q2 2026</span>} />
-            <Row k="contact" v={<a href="mailto:contact@mejolab.com" style={{ color: 'var(--accent-3)' }}>contact@mejolab.com</a>} />
+            <Row k="contact" v={<a href="mailto:jonathanmejoradolopez@gmail.com" style={{ color: 'var(--accent-3)' }}>jonathanmejoradolopez@gmail.com</a>} />
         </div>
     ),
     'whoami': () => <span>obviousfancy</span>,
@@ -50,14 +50,16 @@ const COMMANDS: Record<string, () => React.ReactNode> = {
     ),
     'projects': () => (
         <div>
-            <Row k="smartlight" v="Panel LED ESP32 con CCT y WS2812B" />
-            <Row k="hexconverter" v="App Android para debugging de MCUs" />
-            <Row k="serialmcu" v="Comunicación serial USB OTG desde Android" />
+            <Row k="readme-manager" v="Generador web de READMEs con React" />
+            <Row k="ollin" v="Librería de DSP de audio en C" />
+            <Row k="interface" v="Abstracción de bus en C++ para sensores" />
+            <Row k="gd32kit" v="Generador de proyectos GD32 en Python" />
+            <div style={{ marginTop: 4 }}><a href="/proyectos" style={{ color: 'var(--accent-3)' }}>→ ver todos</a></div>
         </div>
     ),
     'contact': () => (
         <div>
-            <Row k="email" v={<a href="mailto:contact@mejolab.com">contact@mejolab.com</a>} />
+            <Row k="email" v={<a href="mailto:jonathanmejoradolopez@gmail.com">jonathanmejoradolopez@gmail.com</a>} />
             <Row k="github" v={<a href="https://github.com/obviousfancy">github.com/obviousfancy</a>} />
         </div>
     ),

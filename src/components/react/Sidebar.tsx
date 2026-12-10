@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 
 interface SidebarProps {
     currentPath: string
+    counts: Record<string, number>
 }
 
 interface SidebarItem {
@@ -30,7 +31,7 @@ const GROUPS: SidebarGroup[] = [
     {
         group: '/WORK',
         items: [
-            { id: 'proyectos', label: 'proyectos/', icon: '▾', route: '/proyectos', badge: 4 },
+            { id: 'proyectos', label: 'proyectos/', icon: '▾', route: '/proyectos' },
             { id: 'prototipos', label: 'prototipos/', icon: '▾', route: '/prototipos', badge: 7 },
             { id: 'stack', label: 'stack.yaml', icon: '≡', route: '/stack' },
             { id: 'uses', label: 'uses.md', icon: '◇', route: '/uses' },
@@ -40,7 +41,7 @@ const GROUPS: SidebarGroup[] = [
         group: '/NOTES',
         items: [
             { id: 'wiki', label: 'wiki/', icon: '▾', route: '/wiki', badge: 32 },
-            { id: 'blog', label: 'blog/', icon: '▾', route: '/blog', badge: 12 },
+            { id: 'blog', label: 'blog/', icon: '▾', route: '/blog' },
             { id: 'lectura', label: 'lectura.md', icon: '◆', route: '/lectura' },
         ]
     },
@@ -53,7 +54,7 @@ const GROUPS: SidebarGroup[] = [
     },
 ]
 
-export default function Sidebar({ currentPath }: SidebarProps) {
+export default function Sidebar({ currentPath, counts }: SidebarProps) {
     const [isOpen, setIsOpen] = useState(false)
     const [collapsed, setCollapsed] = useState<Set<string>>(new Set())
 
@@ -153,8 +154,8 @@ export default function Sidebar({ currentPath }: SidebarProps) {
                                 <span className="ic">{item.icon}</span>
                                 <span>{item.label}</span>
                                 {item.live && <span className="pulse" style={{ marginLeft: 6 }}></span>}
-                                {item.badge !== undefined && (
-                                    <span className="badge">{item.badge}</span>
+                                {(counts[item.id] ?? item.badge) !== undefined && (
+                                    <span className="badge">{counts[item.id] ?? item.badge}</span>
                                 )}
                             </a>
                         ))}

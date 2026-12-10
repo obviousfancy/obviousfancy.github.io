@@ -1,4 +1,5 @@
 ---
+oculto: true
 titulo: "Debugging de MCUs desde Android — por qué construí HexConverter"
 autor: obviousfancy
 fecha: 2026-05-03

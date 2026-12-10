@@ -1,4 +1,5 @@
 ---
+oculto: true
 titulo: "Serial USB OTG desde Android — SerialMCU y lo que aprendí"
 autor: obviousfancy
 fecha: 2026-04-20

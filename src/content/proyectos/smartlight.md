@@ -1,4 +1,5 @@
 ---
+oculto: true
 titulo: SmartLight
 descripcion: Panel LED basado en ESP32 con soporte de temperatura de color (CCT) y LEDs direccionables WS2812B.
 tecnologias: [ESP32, WS2812B, KiCad, C++]

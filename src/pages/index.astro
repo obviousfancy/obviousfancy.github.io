@@ -1,6 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import Terminal from '../components/react/Terminal.tsx'
+import { getCollection } from 'astro:content'
+
+const totalProyectos = (await getCollection('proyectos', ({ data }) => !data.oculto)).length
+const totalPosts = (await getCollection('blog', ({ data }) => !data.oculto)).length
 ---
 
 <Layout title="obviousfancy · home.tsx">
@@ -15,7 +19,7 @@ import Terminal from '../components/react/Terminal.tsx'
           <span style="color: var(--accent);">→</span>
         </div>
         <div style="color: var(--fg-3); font-size: 11.5px; margin-top: 6px;">
-          4 casos de estudio
+          {totalProyectos} proyectos
         </div>
       </a>
 
@@ -25,7 +29,7 @@ import Terminal from '../components/react/Terminal.tsx'
           <span style="color: var(--accent);">→</span>
         </div>
         <div style="color: var(--fg-3); font-size: 11.5px; margin-top: 6px;">
-          12 artículos técnicos
+          {totalPosts} artículos técnicos
         </div>
       </a>
 

@@ -3,14 +3,16 @@ import Layout from '../layouts/Layout.astro'
 import ProjectCard from '../components/react/ProjectCard.tsx'
 import { getCollection } from 'astro:content'
 
-const proyectos = await getCollection('proyectos')
+const proyectos = await getCollection('proyectos', ({ data }) => !data.oculto)
 const proyectosOrdenados = proyectos.sort((a, b) => a.data.orden - b.data.orden)
+// Las categorías aparecen en el orden de su primer proyecto
+const categorias = [...new Set(proyectosOrdenados.map(p => p.data.categoria))]
 
-const estadoToStatus = (estado: string): 'ship' | 'beta' | 'alpha' | 'wip' => {
+const estadoToStatus = (estado?: string) => {
     if (estado === 'Completado') return 'ship'
     if (estado === 'En desarrollo') return 'wip'
     if (estado === 'Pausado') return 'alpha'
-    return 'wip'
+    return undefined
 }
 ---
 
@@ -25,33 +27,32 @@ const estadoToStatus = (estado: string): 'ship' | 'beta' | 'alpha' | 'wip' => {
           <span class="num">{proyectosOrdenados.length}</span>
         </h1>
         <div class="page-sub">
-          Hardware · Firmware · Software companion
+          Web · Audio · Herramientas · Librerías · Hardware · Firmware
         </div>
       </div>
     </div>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: start;">
-      {proyectosOrdenados.map(proyecto => (
-        <ProjectCard
-          client:visible
-          id={proyecto.id}
-          title={proyecto.data.titulo}
-          year="2026"
-          tag={proyecto.data.tecnologias.slice(0, 3).join(' · ')}
-          summary={proyecto.data.descripcion}
-          stack={proyecto.data.tecnologias}
-          status={estadoToStatus(proyecto.data.estado)}
-          role="solo"
-          color="accent"
-          metrics={[
-            { k: 'estado', v: proyecto.data.estado },
-            { k: 'stack', v: String(proyecto.data.tecnologias.length) + ' techs' },
-            { k: 'orden', v: String(proyecto.data.orden) },
-          ]}
-          url={`/proyectos/${proyecto.id}`}
-        />
-      ))}
-    </div>
+    {categorias.map(categoria => (
+      <section style="margin-bottom: 40px;">
+        <h2 style="font-size: 15px; font-family: var(--font-mono); color: var(--fg-0); margin: 0 0 16px;">
+          <span style="color: var(--accent);">## </span>{categoria}
+        </h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px;">
+          {proyectosOrdenados.filter(p => p.data.categoria === categoria).map(proyecto => (
+            <ProjectCard
+              title={proyecto.data.titulo}
+              summary={proyecto.data.descripcion}
+              stack={proyecto.data.tecnologias}
+              status={estadoToStatus(proyecto.data.estado)}
+              role={proyecto.data.rol}
+              github={proyecto.data.github}
+              demo={proyecto.data.demo}
+              url={`/proyectos/${proyecto.id}`}
+            />
+          ))}
+        </div>
+      </section>
+    ))}
 
     <div style="display: flex; gap: 12px; margin-top: 48px; padding-bottom: 32px;">
       <a

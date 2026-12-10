@@ -1,4 +1,5 @@
 ---
+oculto: true
 titulo: SerialMCU
 descripcion: App Android para comunicación serial con microcontroladores vía USB OTG.
 tecnologias: [Kotlin, Android Studio, USB Serial]
