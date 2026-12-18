@@ -23,6 +23,7 @@ const COMMANDS: Command[] = [
     { id: 'uses', label: 'uses.md', icon: '◇', where: '/WORK', route: '/uses' },
     { id: 'wiki', label: 'wiki/', icon: '▾', where: '/NOTES', route: '/wiki' },
     { id: 'blog', label: 'blog/', icon: '▾', where: '/NOTES', route: '/blog' },
+    { id: 'curso', label: 'curso/', icon: '▸', where: '/NOTES', route: '/curso/' },
     { id: 'lectura', label: 'lectura.md', icon: '◆', where: '/NOTES', route: '/lectura' },
     { id: 'changelog', label: 'CHANGELOG.md', icon: '△', where: '/META', route: '/changelog' },
     { id: 'contacto', label: 'contacto.sh', icon: '$', where: '/META', route: '/contacto' },

@@ -42,6 +42,7 @@ const GROUPS: SidebarGroup[] = [
         items: [
             { id: 'wiki', label: 'wiki/', icon: '▾', route: '/wiki' },
             { id: 'blog', label: 'blog/', icon: '▾', route: '/blog' },
+            { id: 'curso', label: 'curso/', icon: '▸', route: '/curso/' },
             { id: 'lectura', label: 'lectura.md', icon: '◆', route: '/lectura' },
         ]
     },

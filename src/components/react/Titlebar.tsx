@@ -9,6 +9,7 @@ const TABS = [
     { id: 'home', label: 'home.tsx', path: '/' },
     { id: 'projects', label: 'proyectos/', path: '/proyectos' },
     { id: 'blog', label: 'blog/', path: '/blog' },
+    { id: 'curso', label: 'curso/', path: '/curso/' },
 ]
 
 export default function Titlebar({ currentPath }: TitlebarProps) {
