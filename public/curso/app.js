@@ -62,7 +62,7 @@ function inicio() {
     if (filtro !== "Todo" && inf.cat !== filtro) return;
     const mios = items.filter(it => it.i === i);
     const n = mios.filter(it => done[it.id]).length;
-    h += '<section class="fila" style="--c:' + inf.color + '"><div class="cab"><div class="anillo" style="--p:' + Math.round(n / mios.length * 100) + '%"><b>' + esc(inf.ico) + "</b></div><div><h2>" + esc(m.t) + "</h2><p>" + esc(m.w) + "</p><p>" + n + " / " + mios.length + ' completados</p><p><a href="#/' + i + '/plan" style="color:var(--c)">Temas, proyectos y libros →</a></p></div></div><div>'
+    h += '<section class="fila" style="--c:' + inf.color + '"><div class="cab"><div class="anillo" style="--p:' + Math.round(n / mios.length * 100) + '%"><b>' + esc(inf.ico) + "</b></div><div><h2>" + esc(m.t) + "</h2><p>" + esc(m.w) + "</p><p>" + n + " / " + mios.length + ' completados</p><p><a href="#/' + i + '/plan" class="plan">Temas, proyectos y libros →</a></p></div></div><div>'
       + '<div class="grupo"><div class="kicker">Lecciones</div><div class="fichas">' + mios.filter(it => it.t === "l").map(ficha).join("") + "</div></div>"
       + '<div class="grupo"><div class="kicker">Caza de fallos</div><div class="fichas">' + mios.filter(it => it.t === "e").map(ficha).join("") + "</div></div></div></section>";
   });
